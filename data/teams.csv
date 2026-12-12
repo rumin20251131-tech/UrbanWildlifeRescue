@@ -1,0 +1,6 @@
+teamId,members,animalTypes,skills,equipment,status,maxIncidents,workload
+T01,Amal Perera;Nisha Silva,Bird,Bird Handling;First Aid,Animal Carrier;Avian Net;Climbing Equipment,AVAILABLE,2,0
+T02,Kasun Fernando;Dilani Jayawardena,Reptile,Reptile Handling;Venom Safety,Snake Hook;Ventilated Box;Animal Carrier,AVAILABLE,2,1
+T03,Ruwan Bandara;Sajith Gamage,Mammal;Bird,Mammal Handling;Bird Handling;Height Rescue,Climbing Equipment;Animal Carrier;Protective Gloves;Humane Trap,AVAILABLE,2,0
+T04,Tharindu Wijesinghe;Malini De Silva,Bird;Reptile;Mammal,Bird Handling;Reptile Handling;Mammal Handling,Animal Carrier;Protective Gloves;Snake Hook;Avian Net,AVAILABLE,3,1
+T05,Chathura Rajapaksa;Hasini Mendis,Mammal,Mammal Handling,Animal Carrier;Protective Gloves,UNAVAILABLE,1,0

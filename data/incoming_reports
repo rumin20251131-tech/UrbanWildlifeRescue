@@ -1,0 +1,7 @@
+animalType,species,condition,location,count,danger,requirements,contact
+Bird,Brahminy Kite,INJURED,Galle Road Powerline,1,Yes,Climbing Equipment;Animal Carrier,077-8011223
+Reptile,Water Monitor,TRAPPED,Kotte Highway Drain,2,Yes,Snake Hook,071-8022334
+Mammal,Toque Macaque,INJURED,School Rooftop,4,Yes,Climbing Equipment;Protective Gloves,076-8033445
+Bird,Rose-ringed Parakeet,ABANDONED,City Park Garden,2,No,Animal Carrier,070-8044556
+Mammal,Urban Fox,DISPLACED,Residential Backyard,1,No,Animal Carrier,077-8055667
+Reptile,Star Tortoise,DISPLACED,Station Car Park,1,No,None,071-8066778

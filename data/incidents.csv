@@ -1,0 +1,13 @@
+id,animalType,species,condition,location,count,danger,requirements,contact,score,level,status,teamId
+INC101,Bird,Barn Owl,INJURED,Main Highway Overpass,1,Yes,Climbing Equipment;Animal Carrier,077-1122334,85,CRITICAL,PENDING_ASSIGNMENT,NONE
+INC102,Reptile,Rat Snake,TRAPPED,City Drain Canal,1,Yes,Snake Hook,071-2233445,80,CRITICAL,ASSIGNED,T02
+INC103,Mammal,Palm Civet,TRAPPED,Town Hall Rooftop,2,No,Climbing Equipment;Animal Carrier,076-3344556,55,HIGH,PENDING_ASSIGNMENT,NONE
+INC104,Bird,Spotted Dove,ABANDONED,Central Market Building,3,No,Animal Carrier,070-4455667,40,MEDIUM,IN_PROGRESS,T04
+INC105,Mammal,Grey Mongoose,DISPLACED,Victoria Park Garden,1,No,None,077-5566778,20,LOW,COMPLETED,NONE
+INC106,Reptile,Rock Python,TRAPPED,Kotte Highway Drain,1,Yes,Snake Hook;Animal Carrier,077-6611223,80,CRITICAL,PENDING_ASSIGNMENT,NONE
+INC107,Mammal,Toque Macaque,INJURED,Wattala Powerline Pole,2,Yes,Climbing Equipment;Protective Gloves,071-6622334,90,CRITICAL,PENDING_ASSIGNMENT,NONE
+INC108,Bird,Kingfisher,INJURED,Kelaniya School Building,1,No,Animal Carrier;Avian Net,076-6633445,50,HIGH,PENDING_ASSIGNMENT,NONE
+INC109,Mammal,Urban Fox,TRAPPED,Peliyagoda Construction Site,2,No,Humane Trap;Protective Gloves,070-6644556,55,HIGH,PENDING_ASSIGNMENT,NONE
+INC110,Reptile,Star Tortoise,DISPLACED,Kadawatha Bus Station,2,No,Animal Carrier,077-6655667,30,MEDIUM,PENDING_ASSIGNMENT,NONE
+INC111,Bird,Rose-ringed Parakeet,ABANDONED,Colombo 07 Public Park,3,No,Animal Carrier,071-6666778,35,MEDIUM,COMPLETED,NONE
+INC112,Reptile,Garden Lizard,DISPLACED,Gampaha Residential Garden,1,No,None,076-6677889,20,LOW,COMPLETED,NONE
