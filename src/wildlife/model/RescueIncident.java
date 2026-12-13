@@ -8,12 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Represents a reported urban wildlife rescue incident (Brief Section 1).
- * Demonstrates Composition (creates and owns StatusUpdate history),
- * Realization (CsvRecord, Comparable), Association (Animal, RescueTeam),
- * and Thread-Safe ID Generation (AtomicInteger, QuickMart Step 10).
- */
+
 public class RescueIncident implements CsvRecord, Comparable<RescueIncident> {
     private static final AtomicInteger idCounter = new AtomicInteger(100);
 
@@ -32,10 +27,7 @@ public class RescueIncident implements CsvRecord, Comparable<RescueIncident> {
     private RescueTeam assignedTeam;
     private final List<StatusUpdate> statusHistory;
 
-    /**
-     * Constructor for a newly reported incident (UC01).
-     * Automatically generates a unique ID and starts in PENDING_ASSIGNMENT status.
-     */
+
     public RescueIncident(Animal animal,
                           AnimalCondition condition,
                           String location,

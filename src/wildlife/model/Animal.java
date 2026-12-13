@@ -1,10 +1,7 @@
 
 package wildlife.model;
 
-/**
- * Abstract parent class (Abstraction + Generalization) for all reported wildlife.
- * Subclasses (Bird, Reptile, Mammal) provide polymorphic skill and handling details.
- */
+
 public abstract class Animal {
     protected String animalType;
     protected String species;

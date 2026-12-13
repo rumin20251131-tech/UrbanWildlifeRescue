@@ -4,11 +4,7 @@ package wildlife.model;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Composition part owned exclusively by RescueIncident (RescueIncident *-- StatusUpdate).
- * Package-private constructor enforces that only classes in wildlife.model (RescueIncident)
- * can create StatusUpdate entries, matching the Week 11 / QuickMart composition pattern.
- */
+
 public class StatusUpdate {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 

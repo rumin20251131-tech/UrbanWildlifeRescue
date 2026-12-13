@@ -9,11 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Represents a wildlife rescue team profile (Brief Section 2).
- * Demonstrates Aggregation (RescueTeam o-- Equipment), Realization (CsvRecord),
- * Encapsulation (defensive copies), and Thread Safety (synchronized workload methods).
- */
+
 public class RescueTeam implements CsvRecord {
     private String teamId;
     private List<String> members;
