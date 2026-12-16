@@ -58,7 +58,7 @@ public class IncidentManager {
             throws InvalidAnimalTypeException, MissingLocationException,
             InvalidPriorityDataException, DuplicateIdException {
 
-        // [3] Create animal subclass via Factory Pattern
+
         Animal animal = AnimalFactory.createAnimal(animalType, species);
 
         RescueIncident incident = new RescueIncident(
@@ -66,9 +66,9 @@ public class IncidentManager {
                 immediateDanger, specialRequirements, reporterContact
         );
 
-        // [4] Stateless priority scoring runs OUTSIDE any lock (true concurrency)
+
         int score = priorityCalculator.calculateScore(incident);
-        // [5] Classify numeric score into Critical/High/Medium/Low
+
         PriorityLevel level = priorityCalculator.classify(score);
         incident.setPriority(score, level);
 
@@ -93,16 +93,18 @@ public class IncidentManager {
         }
     }
 
+
     /** UC04: Registers a new rescue team, rejecting duplicate IDs (Brief 6d & 6e). */
     public void registerTeam(RescueTeam team) throws InvalidTeamException, DuplicateIdException {
         if (team == null) {
             throw new InvalidTeamException("Team cannot be null.");
         }
+        String normalizedId = team.getTeamId().trim().toUpperCase();
         synchronized (teamsLock) {
-            if (teams.containsKey(team.getTeamId())) {
+            if (teams.containsKey(normalizedId)) {
                 throw new DuplicateIdException("Team", team.getTeamId());
             }
-            teams.put(team.getTeamId(), team);
+            teams.put(normalizedId, team);
         }
     }
 
@@ -176,6 +178,13 @@ public class IncidentManager {
         if (team == null) {
             throw new InvalidTeamException("No rescue team found with ID: " + teamId);
         }
+        // Verify team is qualified for this animal category and required skill
+        if (!team.canHandleAnimal(incident.getAnimal().getAnimalType())
+                || !team.hasSkill(incident.getAnimal().getRequiredSkill())) {
+            throw new InvalidTeamException("Team " + team.getTeamId()
+                    + " is not qualified for " + incident.getAnimal().getAnimalType()
+                    + " (" + incident.getAnimal().getRequiredSkill() + ").");
+        }
 
         // Check required equipment first (Brief 6i)
         List<String> missingEq = team.findMissingEquipment(incident.getSpecialRequirements());
@@ -215,6 +224,10 @@ public class IncidentManager {
 
         synchronized (incident) {
             IncidentStatus previous = incident.getStatus();
+            if (previous == IncidentStatus.COMPLETED && newStatus != IncidentStatus.COMPLETED) {
+                throw new IllegalArgumentException("Incident " + incident.getIncidentId()
+                        + " is already Completed and cannot be reopened.");
+            }
             incident.updateStatus(newStatus, note, coordinator);
 
             if (newStatus == IncidentStatus.COMPLETED

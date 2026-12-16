@@ -122,4 +122,40 @@ public class TeamMatcherAndManagerTest {
         assertThrows(MissingEquipmentException.class, () ->
                 manager.assignTeam(climbInc.getIncidentId(), "T_NOEQ", coordinator));
     }
+    @Test
+    void testRegisterTeamCaseInsensitiveLookup() throws Exception {
+        RescueTeam lowerTeam = new RescueTeam("t20", Arrays.asList("Kavi"),
+                new HashSet<>(Arrays.asList("Bird")), new HashSet<>(Arrays.asList("Bird Handling")),
+                Collections.emptyList(), 2);
+        manager.registerTeam(lowerTeam);
+        assertEquals("t20", manager.getTeamById("T20").getTeamId());
+        assertThrows(DuplicateIdException.class, () -> manager.registerTeam(lowerTeam));
+    }
+
+    @Test
+    void testAssignTeamRejectsWrongAnimalCategory() throws Exception {
+        RescueTeam birdOnly = new RescueTeam("T_BIRD", Arrays.asList("Saman"),
+                new HashSet<>(Arrays.asList("Bird")), new HashSet<>(Arrays.asList("Bird Handling")),
+                Collections.emptyList(), 2);
+        manager.registerTeam(birdOnly);
+        RescueIncident mammalInc = manager.reportIncident("Mammal", "Palm Civet", AnimalCondition.INJURED,
+                "Main Road", 1, true, Collections.emptyList(), "077-333");
+        assertThrows(InvalidTeamException.class, () ->
+                manager.assignTeam(mammalInc.getIncidentId(), "T_BIRD", coordinator));
+    }
+
+    @Test
+    void testCompletedIncidentCannotBeReopenedOrDoubleReleased() throws Exception {
+        RescueTeam team = new RescueTeam("T_ONCE", Arrays.asList("Nadeesha"),
+                new HashSet<>(Arrays.asList("Bird")), new HashSet<>(Arrays.asList("Bird Handling")),
+                Collections.emptyList(), 1);
+        manager.registerTeam(team);
+        RescueIncident inc = manager.reportIncident("Bird", "Crow", AnimalCondition.INJURED,
+                "Highway", 1, true, Collections.emptyList(), "077-444");
+        manager.assignTeam(inc.getIncidentId(), "T_ONCE", coordinator);
+        manager.updateIncidentStatus(inc.getIncidentId(), IncidentStatus.COMPLETED, "Done", coordinator);
+        assertEquals(0, team.getCurrentWorkload());
+        assertThrows(IllegalArgumentException.class, () ->
+                manager.updateIncidentStatus(inc.getIncidentId(), IncidentStatus.IN_PROGRESS, "Reopen", coordinator));
+    }
 }

@@ -108,11 +108,11 @@ public class ConsoleMenu {
 
         try {
             AnimalCondition condition = AnimalCondition.fromString(conditionRaw);
-            // [2] Delegate creation + priority assessment to IncidentManager
+
             RescueIncident incident = manager.reportIncident(
                     animalType, species, condition, location, count, danger, requirements, contact
             );
-            // [6] Persist immediately to CSV
+
             fileManager.saveIncidents(INCIDENTS_CSV, manager.getAllIncidents());
 
             System.out.println("\nIncident reported successfully!");
